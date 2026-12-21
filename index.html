@@ -29,7 +29,7 @@ p{margin:0 0 1em}
 .hero .in{position:relative;width:100%}
 .badge{display:inline-block;background:var(--acc);color:#0d2530;font-weight:800;border-radius:999px;padding:4px 16px;margin-bottom:14px}
 .hero h1{font-size:clamp(32px,5.4vw,54px);line-height:1.15;max-width:13em}
-.hero .sub{font-size:clamp(16px,1.9vw,19px);max-width:30em;opacity:.95}
+.hero .sub{white-space:pre-line;font-size:clamp(16px,1.9vw,19px);max-width:30em;opacity:.95}
 .prices{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 18px}
 .prices .pricebox{margin:0}
 .pricebox{display:inline-grid;grid-template-columns:auto auto;align-items:end;gap:4px 18px;background:#fff;color:#0d2530;border-radius:16px;padding:16px 24px;margin:8px 0 18px}
@@ -140,16 +140,16 @@ const CAMPAIGNS = {
     image: "camp.jpg",
     badge: "12/31まで 年末10日間・各コース先着5名",
     title: "国家資格、年内に決めた方だけの特別価格。",
-    sub: "学科はご自宅でeラーニング、実地は2日間。申込みは年内、受講は年明けからで大丈夫です。",
+    sub: "学科はご自宅でeラーニング、実地は2日間。\nお申込みは年内まで、受講は年明けからでOK！",
     items: [
       { course: "二等 初学者コース（税込）", normal: 270000, price: 198000 },
-      { course: "一等 経験者コース（二等の方・税込）", normal: 275000, price: 198000 },
+      { course: "一等 経験者コース（二等資格お持ちの方・税込）", normal: 275000, price: 198000 },
     ],
     deadline: "2026-12-31",
     strip: "2026年12月22日〜31日のお申込みで、二等初学者・一等経験者が 198,000円",
     conditions: [
       ["申込期間", "2026年12月22日（火）〜12月31日（水）"],
-      ["対象", "二等 初学者コース／一等 経験者コース（二等をお持ちの方）"],
+      ["対象", "二等 初学者コース／一等 経験者コース（二等資格お持ちの方）"],
       ["学科", "eラーニング（ご自宅で受講）"],
       ["実地", "2日間"],
       ["受講", "年明けから受講できます"],
