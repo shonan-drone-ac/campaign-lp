@@ -47,6 +47,9 @@ p{margin:0 0 1em}
 .cta{display:grid;gap:12px;margin:26px 0 8px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:62px;background:var(--line);color:#fff;font-weight:900;font-size:clamp(18px,5vw,22px);text-decoration:none;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
 .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn.b2{background:#fff;color:var(--ink);min-height:54px;font-size:clamp(16px,4.4vw,19px)}
+.pb .fl{display:block;border-top:2px solid var(--ink);padding:12px 14px;font-weight:900;text-align:center;color:var(--red);text-decoration:none;min-height:44px}
+.pb .fl::after{content:" ›"}
 .left{text-align:center;font-weight:900;font-size:18px;margin:0}
 .left em{font-style:normal;font-family:"Dela Gothic One",sans-serif;color:var(--red);font-size:2em;margin:0 .1em}
 /* 斜めの帯 */
@@ -96,6 +99,7 @@ footer{background:var(--ink);color:#bbb;font-size:14px;padding:24px 16px;text-al
   <p class="tax" id="tax"></p>
   <div class="cta">
     <a class="btn" href="https://lin.ee/PV8wIWF">公式LINEで申し込む</a>
+    <a class="btn b2" id="formbtn" href="#">申込みフォームから申し込む</a>
     <p class="left" id="left"></p>
   </div>
 </div>
@@ -133,6 +137,7 @@ footer{background:var(--ink);color:#bbb;font-size:14px;padding:24px 16px;text-al
 /* ===== キャンペーンごとに、ここだけ書き換える ===== */
 const ACTIVE = "nenmatsu";      // 今出すキャンペーン（下の名前のどれか）
 const PREVIEW = false;       // 本番に載せるときは false（上の切り替えボタンが消える）
+const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfPs7norzw2jwUR4LFQt5k6pTtiG4if_UOLr-ZG010xMflamw/viewform"; // 講習申込フォーム
 const CAMPAIGNS = {
   chiba: {
     tab: "千葉オープン",
@@ -167,12 +172,13 @@ const CAMPAIGNS = {
     flyerBig: "年末特別価格",
     flyerPeriod: "12/22（火）〜12/31（水）お申込み\n各コース先着5名",
     photoCap: "受講は年明けからでOK！",
+    formMemo: "【年末キャンペーン】198,000円で申込み",
     badge: "12/31まで 年末10日間・各コース先着5名",
     title: "国家資格、\n年内に決めた方だけの\n特別価格。",
     sub: "学科はご自宅でeラーニング、実地は2日間。\nお申込みは年内まで、受講は年明けからでOK！",
     items: [
-      { course: "二等 初学者コース", normal: 270000, price: 198000 },
-      { course: "一等 経験者コース（二等資格お持ちの方）", normal: 275000, price: 198000 },
+      { course: "二等 初学者コース", normal: 270000, price: 198000, formCourse: "二等 初学者コース" },
+      { course: "一等 経験者コース（二等資格お持ちの方）", normal: 275000, price: 198000, formCourse: "一等 経験者コース" },
     ],
     deadline: "2026-12-31",
     strip: "12/31（水）までのお申込みで、\n二等初学者・一等経験者が 198,000円",
@@ -227,6 +233,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const yen = n => n.toLocaleString("ja-JP") + "円";
 $("pts").innerHTML = POINTS.map(([a,b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
 
+function formUrl(c, i){
+  let u = FORM + "?usp=pp_url";
+  if (i && i.formCourse) u += "&entry.868849853=" + encodeURIComponent(i.formCourse);
+  if (c.formMemo) u += "&entry.246064633=" + encodeURIComponent(c.formMemo);
+  return u;
+}
 function show(key){
   const c = CAMPAIGNS[key] || CAMPAIGNS[Object.keys(CAMPAIGNS)[0]];
   $("img").src = c.image;
@@ -238,7 +250,8 @@ function show(key){
   $("title").textContent = c.title;
   $("sub").textContent = c.sub;
   const items = c.items || [{ course: c.course, normal: c.normal, price: c.price }];
-  $("prices").innerHTML = items.map(i => `<div class="pb"><span class="lbl">${esc(i.course)}</span><div class="row"><div><s>通常 ${esc(yen(i.normal))}</s><br><span class="off">${esc((i.normal - i.price).toLocaleString("ja-JP"))}円 おトク</span></div><b class="dela">${esc(i.price.toLocaleString("ja-JP"))}<small>円</small></b></div></div>`).join("");
+  $("prices").innerHTML = items.map(i => `<div class="pb"><span class="lbl">${esc(i.course)}</span><div class="row"><div><s>通常 ${esc(yen(i.normal))}</s><br><span class="off">${esc((i.normal - i.price).toLocaleString("ja-JP"))}円 おトク</span></div><b class="dela">${esc(i.price.toLocaleString("ja-JP"))}<small>円</small></b></div>${c.formMemo ? `<a class="fl" href="${esc(formUrl(c, i))}">このコースをフォームで申し込む</a>` : ""}</div>`).join("");
+  $("formbtn").href = formUrl(c, null);
   $("tax").textContent = "※価格はすべて税込です";
   $("strip").textContent = c.strip;
   $("cond").innerHTML = c.conditions.map(([a,b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("");
@@ -259,7 +272,7 @@ addEventListener("hashchange", () => PREVIEW && show(location.hash.slice(1)));
 if (!PREVIEW) $("picker").remove();
 show(PREVIEW ? (location.hash.slice(1) || ACTIVE) : ACTIVE);
 /* Google広告の計測：LINEボタンと電話のクリックをコンバージョンとして送る（タグ設置後に有効） */
-document.addEventListener("click", e => { const a = e.target.closest("a"); if (!a || typeof gtag !== "function") return; if (a.href.includes("lin.ee")) gtag("event", "line_click"); if (a.href.startsWith("tel:")) gtag("event", "tel_click"); });
+document.addEventListener("click", e => { const a = e.target.closest("a"); if (!a || typeof gtag !== "function") return; if (a.href.includes("lin.ee")) gtag("event", "line_click"); if (a.href.includes("docs.google.com/forms")) gtag("event", "form_click"); if (a.href.startsWith("tel:")) gtag("event", "tel_click"); });
 }
 </script>
 </body>
