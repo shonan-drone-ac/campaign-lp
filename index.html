@@ -28,14 +28,15 @@ p{margin:0 0 1em}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,40,56,.9) 0%,rgba(4,40,56,.55) 55%,rgba(4,40,56,.1) 100%)}
 .hero .in{position:relative;width:100%}
 .badge{display:inline-block;background:var(--acc);color:#0d2530;font-weight:800;border-radius:999px;padding:4px 16px;margin-bottom:14px}
-.hero h1{font-size:clamp(32px,5.4vw,54px);line-height:1.15;max-width:13em}
+.hero h1{font-size:clamp(28px,8vw,54px);line-height:1.2;white-space:pre-line}
 .hero .sub{white-space:pre-line;font-size:clamp(16px,1.9vw,19px);max-width:30em;opacity:.95}
 .prices{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 18px}
 .prices .pricebox{margin:0}
-.pricebox{display:inline-grid;grid-template-columns:auto auto;align-items:end;gap:4px 18px;background:#fff;color:#0d2530;border-radius:16px;padding:16px 24px;margin:8px 0 18px}
+.pricebox s{white-space:nowrap;align-self:center}
+.pricebox{display:grid;grid-template-columns:auto auto;justify-content:space-between;width:min(100%,460px);padding:14px 18px!important;align-items:end;gap:4px 18px;background:#fff;color:#0d2530;border-radius:16px;padding:16px 24px;margin:8px 0 18px}
 .pricebox .lbl{grid-column:1/-1;font-size:14px;color:#4a6470;font-weight:700}
 .pricebox s{color:#4a6470;font-size:18px}
-.pricebox b{font-size:clamp(36px,5.6vw,54px);line-height:1;color:var(--red)}
+.pricebox b{white-space:nowrap;font-size:clamp(30px,8.6vw,54px);line-height:1;color:var(--red)}
 .pricebox b small{font-size:16px;color:#0d2530;margin-left:4px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:17px}
 .line{background:#06c755;color:#fff}
@@ -139,11 +140,11 @@ const CAMPAIGNS = {
     tab: "年末",
     image: "camp.jpg",
     badge: "12/31まで 年末10日間・各コース先着5名",
-    title: "国家資格、年内に決めた方だけの特別価格。",
+    title: "国家資格、\n年内に決めた方だけの\n特別価格。",
     sub: "学科はご自宅でeラーニング、実地は2日間。\nお申込みは年内まで、受講は年明けからでOK！",
     items: [
-      { course: "二等 初学者コース（税込）", normal: 270000, price: 198000 },
-      { course: "一等 経験者コース（二等資格お持ちの方・税込）", normal: 275000, price: 198000 },
+      { course: "二等 初学者コース", normal: 270000, price: 198000 },
+      { course: "一等 経験者コース（二等資格お持ちの方）", normal: 275000, price: 198000 },
     ],
     deadline: "2026-12-31",
     strip: "2026年12月22日〜31日のお申込みで、二等初学者・一等経験者が 198,000円",
@@ -202,7 +203,7 @@ function show(key){
   $("title").textContent = c.title;
   $("sub").textContent = c.sub;
   const items = c.items || [{ course: c.course, normal: c.normal, price: c.price }];
-  $("prices").innerHTML = items.map(i => `<div class="pricebox"><span class="lbl">${esc(i.course)}</span><s>通常 ${esc(yen(i.normal))}</s><b>${esc(i.price.toLocaleString("ja-JP"))}<small>円</small></b></div>`).join("");
+  $("prices").innerHTML = items.map(i => `<div class="pricebox"><span class="lbl">${esc(i.course)}</span><s>通常 ${esc(yen(i.normal))}</s><b>${esc(i.price.toLocaleString("ja-JP"))}<small>円</small></b></div>`).join("") + (c.items ? '<p style="margin:0;font-size:14px;width:100%">※価格はすべて税込です</p>' : "");
   $("strip").textContent = c.strip;
   $("cond").innerHTML = c.conditions.map(([a,b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");
   $("notes").innerHTML = c.notes.map(n => `<li>${esc(n)}</li>`).join("");
