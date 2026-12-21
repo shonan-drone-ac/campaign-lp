@@ -6,7 +6,9 @@
 <meta name="robots" content="noindex">
 <title>キャンペーン｜湘南ドローンアカデミー</title>
 <meta name="claude:search" content="ドローンスクールのキャンペーン告知用ランディングページです。赤と白のセールチラシ風で、通常価格と特別価格、値引き額、締切までの日数、条件、申込みボタンが並びます。キャンペーンごとに設定欄の文字と金額を書き換えて使います。">
-<!-- Google広告のタグ（gtag.js）はここに貼る -->
+<!-- Googleタグ（GA4：ホームページと同じプロパティ。Google広告のAW-タグもここに足す） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JQ847Y6Q9T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-JQ847Y6Q9T");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -277,7 +279,7 @@ addEventListener("hashchange", () => PREVIEW && show(location.hash.slice(1)));
 if (!PREVIEW) $("picker").remove();
 show(PREVIEW ? (location.hash.slice(1) || ACTIVE) : ACTIVE);
 /* Google広告の計測：LINEボタンと電話のクリックをコンバージョンとして送る（タグ設置後に有効） */
-document.addEventListener("click", e => { const a = e.target.closest("a"); if (!a || typeof gtag !== "function") return; if (a.href.includes("lin.ee")) gtag("event", "line_click"); if (a.href.includes("docs.google.com/forms")) gtag("event", "form_click"); if (a.href.startsWith("tel:")) gtag("event", "tel_click"); });
+document.addEventListener("click", e => { const a = e.target.closest("a"); if (!a || typeof gtag !== "function") return; if (a.href.includes("lin.ee")) gtag("event", "line_click", {campaign_page: "nenmatsu2026"}); if (a.href.includes("docs.google.com/forms")) gtag("event", "form_click", {campaign_page: "nenmatsu2026"}); if (a.href.startsWith("tel:")) gtag("event", "tel_click", {campaign_page: "nenmatsu2026"}); });
 }
 </script>
 </body>
