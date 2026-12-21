@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>キャンペーン｜湘南ドローンアカデミー</title>
+<meta name="claude:search" content="ドローンスクールのキャンペーン告知用ランディングページの型です。キャンペーンごとに上の設定欄の文字と金額を書き換えるだけで、通常価格と特別価格、締切までの日数、条件、申込みボタンが並んだページになります。上部のボタンで見本のキャンペーンを切り替えられます。">
+<meta name="robots" content="noindex">
+<!-- Google広告のタグ（gtag.js）はここに貼る -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071a22);--ink:light-dark(#0d2530,#e6f1f5);--sub:light-dark(#4a6470,#9fb8c2);--brand:#0a6e93;--deep:light-dark(#06455d,#04303f);--pale:light-dark(#e8f4f8,#0c2a36);--acc:#ffc93c;--red:#e5383b;--line:light-dark(#d5e6ec,#1d3d4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "M PLUS 1p","Hiragino Sans","Meiryo",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.band{padding-block:clamp(36px,6vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1080px;margin-inline:auto}
+h1,h2,h3{line-height:1.25;margin:0 0 .5em;font-weight:800}
+h2{font-size:clamp(24px,3.2vw,34px);text-align:center}
+p{margin:0 0 1em}
+.picker{background:#fff4cc;color:#5a4300;font-size:14px;padding:10px max(5vw,16px);display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+.picker button{font:inherit;font-weight:700;min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid #5a4300;background:transparent;color:#5a4300;cursor:pointer}
+.picker button[aria-pressed=true]{background:#5a4300;color:#fff4cc}
+.hero{position:relative;background:var(--deep) center 45%/cover;color:#fff;min-height:min(80vh,660px);display:flex;align-items:center}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,40,56,.9) 0%,rgba(4,40,56,.55) 55%,rgba(4,40,56,.1) 100%)}
+.hero .in{position:relative;width:100%}
+.badge{display:inline-block;background:var(--acc);color:#0d2530;font-weight:800;border-radius:999px;padding:4px 16px;margin-bottom:14px}
+.hero h1{font-size:clamp(32px,5.4vw,54px);line-height:1.15;max-width:13em}
+.hero .sub{font-size:clamp(16px,1.9vw,19px);max-width:30em;opacity:.95}
+.prices{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 18px}
+.prices .pricebox{margin:0}
+.pricebox{display:inline-grid;grid-template-columns:auto auto;align-items:end;gap:4px 18px;background:#fff;color:#0d2530;border-radius:16px;padding:16px 24px;margin:8px 0 18px}
+.pricebox .lbl{grid-column:1/-1;font-size:14px;color:#4a6470;font-weight:700}
+.pricebox s{color:#4a6470;font-size:18px}
+.pricebox b{font-size:clamp(36px,5.6vw,54px);line-height:1;color:var(--red)}
+.pricebox b small{font-size:16px;color:#0d2530;margin-left:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border-radius:999px;font-weight:800;text-decoration:none;font-size:17px}
+.line{background:#06c755;color:#fff}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.left{font-weight:700}
+.left em{font-style:normal;color:var(--acc);font-size:1.5em;margin:0 .15em}
+.strip{background:var(--brand);color:#fff;text-align:center;font-weight:700;font-size:clamp(16px,2vw,20px);padding:14px 16px}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:26px}
+.pts div{background:var(--pale);border-radius:14px;padding:22px}
+.pts b{display:block;font-size:18px;margin-bottom:6px;color:var(--brand)}
+:root[data-theme=dark] .pts b{color:#7fc6df}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pts b{color:#7fc6df}}
+.pts span{color:var(--sub)}
+.cond{background:var(--pale)}
+dl.c{display:grid;grid-template-columns:8em 1fr;gap:0;margin:24px auto 0;max-width:760px;background:var(--bg);border-radius:14px;overflow:hidden}
+dl.c dt,dl.c dd{margin:0;padding:14px 18px;border-bottom:1px solid var(--line)}
+dl.c dt{font-weight:700;background:light-dark(#d6ebf2,#123846)}
+.notes{max-width:760px;margin:18px auto 0;color:var(--sub);font-size:14.5px;padding-left:1.2em}
+.close{background:var(--deep);color:#fff;text-align:center}
+.close .cta{justify-content:center;margin-top:18px}
+.tel{font-size:clamp(24px,4vw,34px);font-weight:800;margin:16px 0 0}
+footer{background:#04212c;color:#a9c3cc;font-size:14px;padding:26px max(5vw,16px);text-align:center}
+@media(max-width:520px){dl.c{grid-template-columns:1fr}dl.c dt{border-bottom:0;padding-bottom:4px}}
+</style>
+</head>
+<body>
+<div class="picker" id="picker">見本を切り替え：</div>
+
+<section class="hero band" id="hero">
+  <div class="in">
+    <span class="badge" id="badge"></span>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+    <div id="prices" class="prices"></div>
+    <div class="cta">
+      <a class="btn line" href="https://lin.ee/PV8wIWF">公式LINEで申し込む</a>
+      <span class="left" id="left"></span>
+    </div>
+  </div>
+</section>
+
+<div class="strip" id="strip"></div>
+
+<section class="band">
+  <div class="in">
+    <h2>湘南ドローンアカデミーが選ばれる理由</h2>
+    <div class="pts" id="pts"></div>
+  </div>
+</section>
+
+<section class="cond band">
+  <div class="in">
+    <h2>キャンペーンの内容</h2>
+    <dl class="c" id="cond"></dl>
+    <ul class="notes" id="notes"></ul>
+  </div>
+</section>
+
+<section class="close band">
+  <div class="in">
+    <h2>まずは無料体験で、飛ばしてみませんか</h2>
+    <p>申込み・ご質問は公式LINEがいちばん早くお返事できます。</p>
+    <div class="cta"><a class="btn line" href="https://lin.ee/PV8wIWF">公式LINE（@shonan_drone）</a></div>
+    <p class="tel"><a href="tel:0463796361" style="text-decoration:none">0463-79-6361</a></p>
+    <p>受付 9:00〜18:00</p>
+  </div>
+</section>
+
+<footer>株式会社湘南ネットワーク（湘南ドローンアカデミー）｜登録講習機関 T0384001｜<a href="https://shonan-drone.com/">公式ホームページ</a></footer>
+
+<script>
+{
+/* ===== キャンペーンごとに、ここだけ書き換える ===== */
+const ACTIVE = "nenmatsu";      // 今出すキャンペーン（下の名前のどれか）
+const PREVIEW = false;       // 本番に載せるときは false（上の切り替えボタンが消える）
+const CAMPAIGNS = {
+  chiba: {
+    tab: "千葉オープン",
+    image: "camp.jpg",
+    badge: "千葉フィールド オープンキャンペーン",
+    title: "二等国家資格を、千葉で2日間の実地で。",
+    sub: "学科はご自宅でeラーニング。実地は千葉フィールドで2日間。平日・土日とも開催しています。",
+    course: "二等 初学者コース（税込・修了審査料込み）",
+    normal: 270000,
+    price: 220000,
+    deadline: "2027-01-31",
+    strip: "2027年1月31日までのお申込みで 50,000円おトク",
+    conditions: [
+      ["対象", "2027年1月31日までにお申込みの方"],
+      ["コース", "二等 初学者コース"],
+      ["学科", "10時間（eラーニング・ご自宅で受講）"],
+      ["実地", "10時間（千葉フィールドで2日間）"],
+      ["会場", "千葉県千葉市花見川区大日町1558"],
+    ],
+    notes: [
+      "2027年1月31日までにお申込みいただければ、受講は2月以降でも受け付けます。",
+      "料金は税込、2026年12月時点。キャンペーンの内容・条件は随時変更になる場合があります。",
+    ],
+  },
+  nenmatsu: {
+    tab: "年末",
+    image: "camp.jpg",
+    badge: "12/31まで 年末10日間・各コース先着5名",
+    title: "国家資格、年内に決めた方だけの特別価格。",
+    sub: "学科はご自宅でeラーニング、実地は2日間。申込みは年内、受講は年明けからで大丈夫です。",
+    items: [
+      { course: "二等 初学者コース（税込）", normal: 270000, price: 198000 },
+      { course: "一等 経験者コース（二等の方・税込）", normal: 275000, price: 198000 },
+    ],
+    deadline: "2026-12-31",
+    strip: "2026年12月22日〜31日のお申込みで、二等初学者・一等経験者が 198,000円",
+    conditions: [
+      ["申込期間", "2026年12月22日（火）〜12月31日（水）"],
+      ["対象", "二等 初学者コース／一等 経験者コース（二等をお持ちの方）"],
+      ["学科", "eラーニング（ご自宅で受講）"],
+      ["実地", "2日間"],
+      ["受講", "年明けから受講できます"],
+      ["定員", "各コース先着5名"],
+    ],
+    notes: [
+      "キャンペーン価格のため、受講日は当校が指定する日程からお選びいただきます。",
+      "実地補講（1時間11,000円）・修了審査の再受講（16,500円）は別料金です。",
+      "目視外・夜間の限定変更も、あわせてお申込みいただけます（通常料金）。",
+      "料金は税込、2026年12月時点。キャンペーンの内容・条件は随時変更になる場合があります。",
+    ],
+  },
+  hayawari: {
+    tab: "早割",
+    image: "camp.jpg",
+    badge: "早割",
+    title: "早めの申込みで、二等国家資格をおトクに。",
+    sub: "受講したい月の前月15日までにお申込みいただくと、早割料金でご受講いただけます。",
+    course: "二等 初学者コース（税込）",
+    normal: 270000,
+    price: 220000,
+    deadline: "",
+    strip: "受講月の前月15日までのお申込みで 50,000円おトク",
+    conditions: [
+      ["条件", "受講月の前月15日までのお申込み"],
+      ["例", "2月に受講するなら、1月15日までにお申込み"],
+      ["コース", "二等 初学者コース"],
+    ],
+    notes: [
+      "料金は税込、2026年12月時点。キャンペーンの内容・条件は随時変更になる場合があります。",
+    ],
+  },
+};
+const POINTS = [
+  ["少人数制", "講師1名あたり2〜3名。一人ひとりの操縦をしっかり見ます。"],
+  ["学科はご自宅で", "学科はeラーニング。お仕事の合間にご自宅で進められます。"],
+  ["幅広い年代", "70代の修了生も多数。はじめての方も安心してご相談ください。"],
+];
+/* ================================================ */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const yen = n => n.toLocaleString("ja-JP") + "円";
+$("pts").innerHTML = POINTS.map(([a,b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
+
+function show(key){
+  const c = CAMPAIGNS[key] || CAMPAIGNS[Object.keys(CAMPAIGNS)[0]];
+  $("hero").style.backgroundImage = `url(${c.image})`;
+  $("badge").textContent = c.badge;
+  $("title").textContent = c.title;
+  $("sub").textContent = c.sub;
+  const items = c.items || [{ course: c.course, normal: c.normal, price: c.price }];
+  $("prices").innerHTML = items.map(i => `<div class="pricebox"><span class="lbl">${esc(i.course)}</span><s>通常 ${esc(yen(i.normal))}</s><b>${esc(i.price.toLocaleString("ja-JP"))}<small>円</small></b></div>`).join("");
+  $("strip").textContent = c.strip;
+  $("cond").innerHTML = c.conditions.map(([a,b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("");
+  $("notes").innerHTML = c.notes.map(n => `<li>${esc(n)}</li>`).join("");
+  let left = "";
+  if (c.deadline) {
+    const [y,m,d] = c.deadline.split("-").map(Number);
+    const now = new Date(); const t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = Math.round((new Date(y, m-1, d) - t) / 864e5);
+    left = days >= 0 ? `締切まで あと<em>${days}</em>日` : "このキャンペーンは終了しました";
+  }
+  $("left").innerHTML = left;
+  document.querySelectorAll("#picker button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === key));
+}
+$("picker").insertAdjacentHTML("beforeend", Object.entries(CAMPAIGNS).map(([k,c]) => `<button type="button" data-k="${k}">${esc(c.tab)}</button>`).join(""));
+$("picker").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { location.hash = b.dataset.k; show(b.dataset.k); } });
+addEventListener("hashchange", () => PREVIEW && show(location.hash.slice(1)));
+if (!PREVIEW) $("picker").remove();
+show(PREVIEW ? (location.hash.slice(1) || ACTIVE) : ACTIVE);
+/* Google広告の計測：LINEボタンと電話のクリックをコンバージョンとして送る（タグ設置後に有効） */
+document.addEventListener("click", e => { const a = e.target.closest("a"); if (!a || typeof gtag !== "function") return; if (a.href.includes("lin.ee")) gtag("event", "line_click"); if (a.href.startsWith("tel:")) gtag("event", "tel_click"); });
+}
+</script>
+</body>
+</html>
