@@ -43,13 +43,13 @@ p{margin:0 0 1em}
 .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .left{font-weight:700}
 .left em{font-style:normal;color:var(--acc);font-size:1.5em;margin:0 .15em}
-.strip{background:var(--brand);color:#fff;text-align:center;font-weight:700;font-size:clamp(16px,2vw,20px);padding:14px 16px}
+.strip{white-space:pre-line;background:var(--brand);color:#fff;text-align:center;font-weight:700;font-size:clamp(16px,2vw,20px);padding:14px 16px}
 .pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:26px}
 .pts div{background:var(--pale);border-radius:14px;padding:22px}
 .pts b{display:block;font-size:18px;margin-bottom:6px;color:var(--brand)}
 :root[data-theme=dark] .pts b{color:#7fc6df}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pts b{color:#7fc6df}}
-.pts span{color:var(--sub)}
+.pts span{white-space:pre-line;color:var(--sub)}
 .cond{background:var(--pale)}
 dl.c{display:grid;grid-template-columns:8em 1fr;gap:0;margin:24px auto 0;max-width:760px;background:var(--bg);border-radius:14px;overflow:hidden}
 dl.c dt,dl.c dd{margin:0;padding:14px 18px;border-bottom:1px solid var(--line)}
@@ -82,7 +82,7 @@ footer{background:#04212c;color:#a9c3cc;font-size:14px;padding:26px max(5vw,16px
 
 <section class="band">
   <div class="in">
-    <h2>湘南ドローンアカデミーが選ばれる理由</h2>
+    <h2>湘南ドローンアカデミーが<br>選ばれる理由</h2>
     <div class="pts" id="pts"></div>
   </div>
 </section>
@@ -147,7 +147,7 @@ const CAMPAIGNS = {
       { course: "一等 経験者コース（二等資格お持ちの方）", normal: 275000, price: 198000 },
     ],
     deadline: "2026-12-31",
-    strip: "2026年12月22日〜31日のお申込みで、二等初学者・一等経験者が 198,000円",
+    strip: "2026年12月22日〜31日のお申込みで、\n二等初学者・一等経験者が 198,000円",
     conditions: [
       ["申込期間", "2026年12月22日（火）〜12月31日（水）"],
       ["対象", "二等 初学者コース／一等 経験者コース（二等資格お持ちの方）"],
@@ -185,9 +185,9 @@ const CAMPAIGNS = {
   },
 };
 const POINTS = [
-  ["少人数制", "講師1名あたり2〜3名。一人ひとりの操縦をしっかり見ます。"],
-  ["学科はご自宅で", "学科はeラーニング。お仕事の合間にご自宅で進められます。"],
-  ["幅広い年代", "70代の修了生も多数。はじめての方も安心してご相談ください。"],
+  ["少人数制", "講師1名あたり2〜3名様を、\nしっかりと丁寧にサポートいたします。"],
+  ["学科はご自宅で", "学科はeラーニングです。\nお仕事の合間にも、ご自宅で無理なく進めていただけます。"],
+  ["幅広い年代", "70代の修了生も多数いらっしゃいます。\nはじめての方も、どうぞ安心してご相談ください。"],
 ];
 /* ================================================ */
 
