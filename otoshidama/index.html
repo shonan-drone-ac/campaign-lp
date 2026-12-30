@@ -23,6 +23,7 @@ img{display:block;max-width:100%}a{color:inherit}p{margin:0}
 .hero h1{font-size:clamp(38px,11.4vw,72px);line-height:1.2;margin:6px 0 4px}
 .hero .q{font-weight:900;font-size:clamp(17px,4.8vw,24px)}
 .hero .d{margin-top:10px;font-weight:700;font-size:clamp(14px,3.8vw,17px);color:var(--sub)}
+.hero .v{font-weight:900;font-size:clamp(15px,4.1vw,19px);background:var(--tint);border-left:6px solid var(--navy);text-align:left;padding:10px 14px;margin:14px 0 12px;white-space:pre-line}
 /* ポチ袋3つ */
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.4vw,20px);margin-top:26px;align-items:end}
 .trio a{text-decoration:none;display:block;text-align:center}
@@ -85,8 +86,9 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </head>
 <body>
 <header class="hero"><div class="in">
-  <p class="k">二等ドローン国家資格｜神奈川・千葉</p>
+  <p class="k" id="k">二等ドローン国家資格｜神奈川・千葉</p>
   <h1 class="fude">選べる<br>3つの福袋</h1>
+  <p class="v" id="v" hidden></p>
   <p class="q">あなたは、どれで取りますか？</p>
   <p class="d">2027年1月1日（金）〜11日（月・祝）お申込み<br>各福袋 先着5名</p>
   <div class="trio" id="trio"></div>
@@ -94,7 +96,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   <p class="left" id="left"></p>
 </div></header>
 
-<section><div class="in">
+<section id="diff"><div class="in">
   <h2>3つの違い</h2>
   <table class="cmp">
     <thead><tr><th aria-label="項目"></th><th>基本</th><th>全部入り</th><th>安心</th></tr></thead>
@@ -119,9 +121,9 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <div class="photo"><img src="photo.jpg" alt="青空の下、実地講習でドローンを操縦している様子"><p>講師1名あたり2〜3名様の少人数制です。
 70代の修了生も多数いらっしゃいます。</p></div>
 
-<section><div class="in">
-  <h2>千葉の方も、神奈川の方も<br>同じ価格です</h2>
-  <table class="cond"><tbody>
+<section id="venue"><div class="in">
+  <h2 id="vh">千葉の方も、神奈川の方も<br>同じ価格です</h2>
+  <table class="cond"><tbody id="vt">
     <tr><th>神奈川</th><td>寒川・伊勢原・大磯
 講習日が多く、
 日程を選びやすい会場です。</td></tr>
@@ -178,8 +180,19 @@ const BAGS = [
   { id:"anshin", cls:"e3", c:"#1d3557", cord:["#ffffff","#e8c46a"], word:"安心", want:"安心して取りたい", name:"安心福袋", normal:341000, price:280000, days:"4〜5日", daysNote:"対面学科込み", course:"",
     list:["学科11時間（講師と対面で）","学科試験対策（150問の問題集つき）","実地11時間（追加練習と効果測定つき）","修了審査2回分"] },
 ];
+/* ===== 地域の出し分け：URLに ?area=chiba または ?area=kanagawa。指定なしは両方の案内 ===== */
+const AREAS = {
+  chiba: { tag:"千葉", k:"千葉で取る、二等ドローン国家資格", v:"会場：千葉市花見川区（指定日・2名様から開講）\n同じ価格で、神奈川会場でも受講できます。", vh:"千葉でも、神奈川でも<br>受講できます" },
+  kanagawa: { tag:"神奈川", k:"神奈川で取る、二等ドローン国家資格", v:"会場：寒川・伊勢原・大磯\n学科の対面講習は平塚で行います。", vh:"神奈川の3会場で<br>受講できます" },
+};
+const area = AREAS[new URLSearchParams(location.search).get("area")];
+if (area) {
+  const g = id => document.getElementById(id);
+  g("k").textContent = area.k; g("v").textContent = area.v; g("v").hidden = false; g("vh").innerHTML = area.vh;
+  if (area.tag === "千葉") { g("vt").prepend(g("vt").rows[1]); g("diff").before(g("venue")); }
+}
 const yen = n => n.toLocaleString("ja-JP");
-const form = b => FORM + "?usp=pp_url" + (b.course ? "&entry.868849853=" + encodeURIComponent(b.course) : "") + "&entry.246064633=" + encodeURIComponent(`【お年玉福袋】${b.name} ${yen(b.price)}円で申込み`);
+const form = b => FORM + "?usp=pp_url" + (b.course ? "&entry.868849853=" + encodeURIComponent(b.course) : "") + "&entry.246064633=" + encodeURIComponent(`【お年玉福袋${area ? "・" + area.tag : ""}】${b.name} ${yen(b.price)}円で申込み`);
 const cord = ([a,b]) => `<svg viewBox="0 0 100 34" fill="none" stroke-width="1.7" aria-hidden="true"><g stroke="${a}"><path d="M0 15H100M0 21H100"/><path d="M50 18C38 2 24 4 27 13S42 20 50 18C58 20 70 22 73 13S62 2 50 18"/><path d="M50 18 38 33M50 18 62 33"/></g><g stroke="${b}"><path d="M0 18H100"/><path d="M50 18C40 6 29 7 31 13S43 18 50 18C57 18 67 19 69 13S60 6 50 18"/></g></svg>`;
 document.getElementById("trio").innerHTML = BAGS.map(b => `<a href="#${b.id}">${b.pick ? `<span class="pick">${b.pick}</span>` : ""}<div class="env ${b.cls}"><b class="fude">${b.word}</b>${cord(b.cord)}</div><p class="n">${b.name}</p><s>${yen(b.normal)}円</s><p class="y">${yen(b.price)}<small>円</small></p><p class="o">${yen(b.normal-b.price)}円おトク</p></a>`).join("");
 document.getElementById("bags").innerHTML = BAGS.map(b => `<div class="bag" id="${b.id}" style="--c:${b.c}"><p class="w fude">${b.want}</p><h3>${b.name}</h3><ul>${[...b.list, `受講日数：${b.days}（${b.daysNote}）`].map(x=>`<li>${x}</li>`).join("")}</ul><div class="pr"><s>通常 ${yen(b.normal)}円</s><b>${yen(b.price)}<small>円</small></b><i>${yen(b.normal-b.price)}円おトク</i></div><a class="btn" href="https://lin.ee/PV8wIWF">公式LINEで申し込む</a><a class="btn f" href="${form(b)}">フォームで申し込む</a></div>`).join("");
@@ -190,7 +203,7 @@ BAGS.forEach(b => {
 const now = new Date(), start = new Date("2027-01-01T00:00:00+09:00"), end = new Date("2027-01-12T00:00:00+09:00");
 const days = Math.ceil((end - now) / 864e5) - 1;
 document.getElementById("left").innerHTML = now < start ? "1/1（金）0:00 受付開始" : now >= end ? "このキャンペーンは終了しました" : days > 0 ? `締切まで あと<em>${days}</em>日` : "本日<em>締切</em>";
-document.addEventListener("click", e => { const a = e.target.closest("a"); if (!a || typeof gtag !== "function") return; const p = {campaign_page:"otoshidama2027"}; if (a.href.includes("lin.ee")) gtag("event","line_click",p); if (a.href.includes("docs.google.com/forms")) gtag("event","form_click",p); if (a.href.startsWith("tel:")) gtag("event","tel_click",p); });
+document.addEventListener("click", e => { const a = e.target.closest("a"); if (!a || typeof gtag !== "function") return; const p = {campaign_page:"otoshidama2027" + (area ? "_" + (area.tag === "千葉" ? "chiba" : "kanagawa") : "")}; if (a.href.includes("lin.ee")) gtag("event","line_click",p); if (a.href.includes("docs.google.com/forms")) gtag("event","form_click",p); if (a.href.startsWith("tel:")) gtag("event","tel_click",p); });
 }
 </script>
 </body>
