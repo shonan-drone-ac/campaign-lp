@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<!-- 日本時間 2027/1/1 0:00 から、お年玉福袋のページへ自動で移動する（広告の印 utm はそのまま引き継ぐ） -->
+<script>if(new Date()>=new Date("2027-01-01T00:00:00+09:00"))location.replace("otoshidama/"+location.search);</script>
 <title>キャンペーン｜湘南ドローンアカデミー</title>
 <meta name="claude:search" content="ドローンスクールのキャンペーン告知用ランディングページです。赤と白のセールチラシ風で、通常価格と特別価格、値引き額、締切までの日数、条件、申込みボタンが並びます。キャンペーンごとに設定欄の文字と金額を書き換えて使います。">
 <!-- Googleタグ（GA4：ホームページと同じプロパティ。Google広告のAW-タグもここに足す） -->
@@ -14,7 +16,6 @@
 <style>
 :root{color-scheme:light;--red:#d7141f;--deep:#a80e17;--ink:#141414;--sub:#4b4b4b;--paper:#fff;--cream:#fff6e5;--yel:#ffd21f;--line:#06c755}
 *{box-sizing:border-box;min-width:0}
-html{overflow-x:hidden}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-weight:500;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -43,7 +44,7 @@ p{margin:0 0 1em}
 .pb .row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:14px 14px 12px;flex-wrap:wrap}
 .pb s{color:var(--sub);font-weight:700;font-size:clamp(14px,3.8vw,17px);text-decoration-thickness:2px}
 .pb .off{display:inline-block;background:var(--yel);color:var(--ink);font-weight:900;font-size:clamp(13px,3.4vw,15px);padding:2px 8px;margin-top:6px}
-.pb b{color:var(--red);font-size:clamp(40px,13.4vw,84px);line-height:.9;white-space:nowrap;letter-spacing:-.01em}
+.pb b{color:var(--red);font-size:clamp(50px,15vw,84px);line-height:.9;white-space:nowrap;letter-spacing:-.01em}
 .pb b small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:.3em;color:var(--ink);margin-left:2px;letter-spacing:0}
 .tax{font-size:14px;color:var(--sub);margin:8px 0 0}
 /* 申込みボタン */
@@ -52,7 +53,7 @@ p{margin:0 0 1em}
 .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
 .btn.b2{background:#fff;color:var(--ink);min-height:54px;font-size:clamp(16px,4.4vw,19px)}
 .pb .cp{margin:0;padding:14px 14px 0}
-.pb .cp strong{display:block;white-space:pre-line;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(22px,6.2vw,30px);line-height:1.3}
+.pb .cp strong{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(22px,6.2vw,30px);line-height:1.3}
 .pb .cp span{display:block;white-space:pre-line;font-size:14.5px;color:var(--sub);font-weight:700;margin-top:4px;line-height:1.6}
 .pb .fl{display:block;border-top:2px solid var(--ink);padding:12px 14px;font-weight:900;text-align:center;color:var(--red);text-decoration:none;min-height:44px}
 .pb .fl::after{content:" ›"}
@@ -141,8 +142,7 @@ footer{background:var(--ink);color:#bbb;font-size:14px;padding:24px 16px;text-al
 <script>
 {
 /* ===== キャンペーンごとに、ここだけ書き換える ===== */
-// 日本時間の1/1 0:00に、年末からお年玉へ自動で切り替わる。?p=名前 を付けると公開前の確認ができる
-const ACTIVE = new URLSearchParams(location.search).get("p") || (new Date() < new Date("2027-01-01T00:00:00+09:00") ? "nenmatsu" : "otoshidama");
+const ACTIVE = "nenmatsu";      // 今出すキャンペーン（下の名前のどれか）
 const PREVIEW = false;       // 本番に載せるときは false（上の切り替えボタンが消える）
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfPs7norzw2jwUR4LFQt5k6pTtiG4if_UOLr-ZG010xMflamw/viewform"; // 講習申込フォーム
 const CAMPAIGNS = {
@@ -170,44 +170,6 @@ const CAMPAIGNS = {
     notes: [
       "2027年1月31日までにお申込みいただければ、受講は2月以降でも受け付けます。",
       "料金は税込、2026年12月時点。キャンペーンの内容・条件は随時変更になる場合があります。",
-    ],
-  },
-  otoshidama: {
-    tab: "お年玉",
-    image: "otoshidama.jpg",
-    photoAlt: "青空の下、実地講習でドローンを操縦している様子",
-    flyerKicker: "新春11日間だけ",
-    flyerBig: "お年玉価格",
-    flyerPeriod: "1/1（金）〜1/11（月・祝）お申込み\n各コース先着5名",
-    photoCap: "ドローン初めは、国家資格から。",
-    formMemo: "【お年玉キャンペーン】で申込み",
-    title: "今年こそ、\nドローンの国家資格。",
-    sub: "学科はご自宅でeラーニング。\nはじめての方も、実地で基本から学べます。",
-    items: [
-      { course: "神奈川限定｜二等 全部入り3日間コース", normal: 328300, price: 250000, formCourse: "二等 初学者コース",
-        formMemo: "【お年玉キャンペーン】神奈川・全部入り3日間コース 250,000円で申込み",
-        catch: "夜間も目視外も、\nまとめて取れる。", catchSub: "二等 初学者コースに、目視外飛行と夜間飛行の\n限定変更をセットにしました。" },
-      { course: "千葉｜二等 基本2日間コース", normal: 270000, price: 220000, formCourse: "二等 初学者コース",
-        formMemo: "【お年玉キャンペーン】千葉・基本2日間コース 220,000円で申込み",
-        catch: "千葉で、2日間の実地。", catchSub: "千葉市花見川区のフィールドで、\n二等 初学者コースを受講いただけます。" },
-    ],
-    deadline: "2027-01-11",
-    strip: "1/11（月・祝）までのお申込みで、\n最大 78,300円おトク",
-    conditions: [
-      ["申込期間", "2027年1月1日（金）\n〜1月11日（月・祝）"],
-      ["対象", "これから二等の国家資格を\n取得される方（初学者）"],
-      ["学科", "10時間・eラーニング\n（ご自宅で受講）"],
-      ["神奈川", "全3日間・実地13時間\n（基本10・目視外2・夜間1）\n会場：寒川・伊勢原・大磯"],
-      ["千葉", "全2日間・実地10時間\n会場：千葉市花見川区\n　　　大日町1558"],
-      ["定員", "各コース先着5名"],
-    ],
-    notes: [
-      "神奈川の通常価格328,300円は、二等 初学者コース270,000円、目視外の限定変更33,000円、夜間の限定変更25,300円の合計です。",
-      "目視外・夜間の限定変更は、神奈川会場のみの実施です。",
-      "キャンペーン価格のため、受講日は当校が指定する日程からお選びいただきます。",
-      "実地補講（1時間11,000円）・修了審査の再受講（16,500円）は別料金です。",
-      "指定試験機関で必要な学科試験などの料金は含みません。",
-      "料金は税込、2027年1月時点。キャンペーンの内容・条件は随時変更になる場合があります。",
     ],
   },
   nenmatsu: {
@@ -276,7 +238,6 @@ const POINTS = [
 ];
 /* ================================================ */
 
-const PAGE = ACTIVE === "nenmatsu" ? "nenmatsu2026" : ACTIVE + "2027";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const yen = n => n.toLocaleString("ja-JP") + "円";
@@ -285,14 +246,12 @@ $("pts").innerHTML = POINTS.map(([a,b]) => `<div><b>${esc(a)}</b><span>${esc(b)}
 function formUrl(c, i){
   let u = FORM + "?usp=pp_url";
   if (i && i.formCourse) u += "&entry.868849853=" + encodeURIComponent(i.formCourse);
-  const memo = (i && i.formMemo) || c.formMemo;
-  if (memo) u += "&entry.246064633=" + encodeURIComponent(memo);
+  if (c.formMemo) u += "&entry.246064633=" + encodeURIComponent(c.formMemo);
   return u;
 }
 function show(key){
   const c = CAMPAIGNS[key] || CAMPAIGNS[Object.keys(CAMPAIGNS)[0]];
   $("img").src = c.image;
-  if (c.photoAlt) $("img").alt = c.photoAlt;
   $("badge").textContent = c.flyerKicker || "期間限定";
   $("big").textContent = c.flyerBig || c.tab;
   $("period").textContent = c.flyerPeriod || c.badge;
@@ -323,7 +282,7 @@ addEventListener("hashchange", () => PREVIEW && show(location.hash.slice(1)));
 if (!PREVIEW) $("picker").remove();
 show(PREVIEW ? (location.hash.slice(1) || ACTIVE) : ACTIVE);
 /* Google広告の計測：LINEボタンと電話のクリックをコンバージョンとして送る（タグ設置後に有効） */
-document.addEventListener("click", e => { const a = e.target.closest("a"); if (!a || typeof gtag !== "function") return; if (a.href.includes("lin.ee")) gtag("event", "line_click", {campaign_page: PAGE}); if (a.href.includes("docs.google.com/forms")) gtag("event", "form_click", {campaign_page: PAGE}); if (a.href.startsWith("tel:")) gtag("event", "tel_click", {campaign_page: PAGE}); });
+document.addEventListener("click", e => { const a = e.target.closest("a"); if (!a || typeof gtag !== "function") return; if (a.href.includes("lin.ee")) gtag("event", "line_click", {campaign_page: "nenmatsu2026"}); if (a.href.includes("docs.google.com/forms")) gtag("event", "form_click", {campaign_page: "nenmatsu2026"}); if (a.href.startsWith("tel:")) gtag("event", "tel_click", {campaign_page: "nenmatsu2026"}); });
 }
 </script>
 </body>
