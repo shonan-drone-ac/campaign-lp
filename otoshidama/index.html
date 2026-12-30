@@ -178,7 +178,7 @@ const BAGS = [
     list:["学科10時間（ご自宅でeラーニング）","実地10時間","修了審査1回分"] },
   { id:"zenbu", cls:"e2", c:"#c8202b", cord:["#ffffff","#e8c46a"], word:"全部", want:"全部取りたい", name:"全部入り福袋", pick:"イチオシ", normal:328300, price:250000, days:"実地3日", daysNote:"神奈川は最大4日", kanagawa:["実地3日","最大4日"], chiba:["合計3日","千葉2日＋神奈川1日"], course:"二等 初学者コース",
     list:["基本福袋の内容すべて","目視外の限定変更（実地2時間）","夜間の限定変更（実地1時間）"] },
-  { id:"anshin", cls:"e3", c:"#1d3557", cord:["#ffffff","#e8c46a"], word:"安心", want:"安心して取りたい", name:"安心福袋", normal:341000, price:280000, days:"4〜5日", daysNote:"対面学科込み", kanagawa:["4〜5日","対面学科込み"], chiba:["合計4日","神奈川で学科2日＋千葉で実地2日"], course:"",
+  { id:"anshin", cls:"e3", c:"#1d3557", cord:["#ffffff","#e8c46a"], word:"安心", want:"安心して取りたい", name:"安心福袋", normal:341000, price:280000, days:"4〜5日", daysNote:"対面学科込み", kanagawa:["4〜5日","対面学科込み"], chiba:["合計4日","神奈川2日＋千葉2日"], course:"",
     list:["学科11時間（講師と対面で）","学科試験対策（150問の問題集つき）","実地11時間（追加練習と効果測定つき）","修了審査2回分"] },
 ];
 /* ===== 地域の出し分け：URLに ?area=chiba または ?area=kanagawa。指定なしは両方の案内 ===== */
@@ -199,7 +199,7 @@ const cord = ([a,b]) => `<svg viewBox="0 0 100 34" fill="none" stroke-width="1.7
 document.getElementById("trio").innerHTML = BAGS.map(b => `<a href="#${b.id}">${b.pick ? `<span class="pick">${b.pick}</span>` : ""}<div class="env ${b.cls}"><b class="fude">${b.word}</b>${cord(b.cord)}</div><p class="n">${b.name}</p><s>${yen(b.normal)}円</s><p class="y">${yen(b.price)}<small>円</small></p><p class="o">${yen(b.normal-b.price)}円おトク</p></a>`).join("");
 document.getElementById("bags").innerHTML = BAGS.map(b => `<div class="bag" id="${b.id}" style="--c:${b.c}"><p class="w fude">${b.want}</p><h3>${b.name}</h3><ul>${[...b.list, `受講日数：${b.days}（${b.daysNote}）`].map(x=>`<li>${x}</li>`).join("")}</ul><div class="pr"><s>通常 ${yen(b.normal)}円</s><b>${yen(b.price)}<small>円</small></b><i>${yen(b.normal-b.price)}円おトク</i></div><a class="btn" href="https://lin.ee/PV8wIWF">公式LINEで申し込む</a><a class="btn f" href="${form(b)}">フォームで申し込む</a></div>`).join("");
 BAGS.forEach(b => {
-  document.querySelector(`[data-d="${b.id}"]`).innerHTML = `${b.days}<br><small>${b.daysNote}</small>`;
+  document.querySelector(`[data-d="${b.id}"]`).innerHTML = `${b.days}<br><small>${b.daysNote.replace("＋","<br>＋").replace("神奈川は","神奈川は<br>")}</small>`;
   document.querySelector(`[data-p="${b.id}"]`).textContent = b.price / 10000 + "万円";
 });
 const now = new Date(), start = new Date("2027-01-01T00:00:00+09:00"), end = new Date("2027-01-12T00:00:00+09:00");
