@@ -72,6 +72,7 @@ table{border-collapse:collapse;width:100%}
 .photo p{background:var(--navy);color:#fff;font-weight:700;padding:16px max(4vw,14px);text-align:center;white-space:pre-line}
 .cond th,.cond td{border-bottom:1px solid var(--rule);padding:12px 6px;text-align:left;vertical-align:top;white-space:pre-line}
 .cond th{width:5.4em;color:var(--red);font-weight:900}.cond td{font-weight:700}
+.how{font-weight:700;border-left:6px solid var(--red);padding-left:14px}
 .notes{padding-left:1.2em;color:var(--sub);font-size:14.5px;margin:16px 0 0}
 .chiba{margin-top:22px;border:2px solid var(--navy);padding:14px 16px;font-weight:700}
 .end{background:var(--red);color:#fff;text-align:center;margin-top:50px;padding:40px 0 44px}
@@ -99,12 +100,13 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <thead><tr><th aria-label="項目"></th><th>基本</th><th>全部入り</th><th>安心</th></tr></thead>
     <tbody>
       <tr><th>学科</th><td>自宅で<br>10時間</td><td>自宅で<br>10時間</td><td>対面で<br>11時間</td></tr>
-      <tr><th>実地</th><td>2日間<br>10時間</td><td>3日間<br>13時間</td><td>2日間<br>11時間</td></tr>
+      <tr><th>実地</th><td>10時間</td><td>13時間</td><td>11時間</td></tr>
+      <tr><th>日数</th><td data-d="kihon"></td><td data-d="zenbu"></td><td data-d="anshin"></td></tr>
       <tr><th>目視外</th><td class="no">なし</td><td class="yes">つき</td><td class="no">なし</td></tr>
       <tr><th>夜間</th><td class="no">なし</td><td class="yes">つき</td><td class="no">なし</td></tr>
       <tr><th>学科試験<br>対策</th><td class="no">なし</td><td class="no">なし</td><td class="yes">つき</td></tr>
       <tr><th>修了審査</th><td>1回分</td><td>1回分</td><td class="yes">2回分</td></tr>
-      <tr class="pr"><th>価格</th><td>22万円</td><td>25万円</td><td>28万円</td></tr>
+      <tr class="pr"><th>価格</th><td data-p="kihon"></td><td data-p="zenbu"></td><td data-p="anshin"></td></tr>
     </tbody>
   </table>
 </div></section>
@@ -118,6 +120,11 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 70代の修了生も多数いらっしゃいます。</p></div>
 
 <section><div class="in">
+  <h2>受講日は、1日ずつ選べます</h2>
+  <p class="how">当校の指定日の中から、ご都合のよい日をお選びください。<br>1日受けるごとに、次の受講日をその場でご予約いただけます。先の予定まで、まとめて決める必要はありません。</p>
+</div></section>
+
+<section><div class="in">
   <h2>お申込みの条件</h2>
   <table class="cond"><tbody>
     <tr><th>申込期間</th><td>2027年1月1日（金）
@@ -129,7 +136,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <tr><th>定員</th><td>各福袋 先着5名</td></tr>
   </tbody></table>
   <ul class="notes">
-    <li>キャンペーン価格のため、受講日は当校が指定する日程からお選びいただきます。</li>
+    <li>受講日は、当校の指定日からお選びいただきます。指定日以外の受講はお受けできません。</li>
     <li>全部入り福袋の通常価格328,300円は、二等 初学者コース270,000円、目視外の限定変更33,000円、夜間の限定変更25,300円の合計です。</li>
     <li>実地補講（1時間11,000円）と、福袋に含まれる回数を超える修了審査の再受講（16,500円）は別料金です。</li>
     <li>指定試験機関で必要な学科試験などの料金は含みません。</li>
@@ -148,21 +155,25 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 
 <script>
 {
-/* ===== 価格や中身を変えるときは、ここと上の比較表を直す ===== */
+/* ===== 価格・日数・中身はここだけ直す（比較表の価格と日数にも反映される） ===== */
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfPs7norzw2jwUR4LFQt5k6pTtiG4if_UOLr-ZG010xMflamw/viewform";
 const BAGS = [
-  { id:"kihon", cls:"e1", c:"#c8202b", cord:["#c8202b","#c79a3a"], word:"安く", want:"安く取りたい", name:"基本福袋", normal:270000, price:220000, course:"二等 初学者コース",
-    list:["学科10時間（ご自宅でeラーニング）","実地10時間（2日間）","修了審査1回分"] },
-  { id:"zenbu", cls:"e2", c:"#c8202b", cord:["#ffffff","#e8c46a"], word:"全部", want:"全部取りたい", name:"全部入り福袋", pick:"イチオシ", normal:328300, price:250000, course:"二等 初学者コース",
-    list:["基本福袋の内容すべて","目視外の限定変更（実地2時間）","夜間の限定変更（実地1時間）","実地は全部で3日間"] },
-  { id:"anshin", cls:"e3", c:"#1d3557", cord:["#ffffff","#e8c46a"], word:"安心", want:"安心して取りたい", name:"安心福袋", normal:341000, price:280000, course:"",
+  { id:"kihon", cls:"e1", c:"#c8202b", cord:["#c8202b","#c79a3a"], word:"安く", want:"安く取りたい", name:"基本福袋", normal:270000, price:198000, days:"実地2日", daysNote:"最大3日", course:"二等 初学者コース",
+    list:["学科10時間（ご自宅でeラーニング）","実地10時間","修了審査1回分"] },
+  { id:"zenbu", cls:"e2", c:"#c8202b", cord:["#ffffff","#e8c46a"], word:"全部", want:"全部取りたい", name:"全部入り福袋", pick:"イチオシ", normal:328300, price:250000, days:"実地3日", daysNote:"最大4日", course:"二等 初学者コース",
+    list:["基本福袋の内容すべて","目視外の限定変更（実地2時間）","夜間の限定変更（実地1時間）"] },
+  { id:"anshin", cls:"e3", c:"#1d3557", cord:["#ffffff","#e8c46a"], word:"安心", want:"安心して取りたい", name:"安心福袋", normal:341000, price:280000, days:"4〜5日", daysNote:"対面学科込み", course:"",
     list:["学科11時間（講師と対面で）","学科試験対策（150問の問題集つき）","実地11時間（追加練習と効果測定つき）","修了審査2回分"] },
 ];
 const yen = n => n.toLocaleString("ja-JP");
 const form = b => FORM + "?usp=pp_url" + (b.course ? "&entry.868849853=" + encodeURIComponent(b.course) : "") + "&entry.246064633=" + encodeURIComponent(`【お年玉福袋】${b.name} ${yen(b.price)}円で申込み`);
 const cord = ([a,b]) => `<svg viewBox="0 0 100 34" fill="none" stroke-width="1.7" aria-hidden="true"><g stroke="${a}"><path d="M0 15H100M0 21H100"/><path d="M50 18C38 2 24 4 27 13S42 20 50 18C58 20 70 22 73 13S62 2 50 18"/><path d="M50 18 38 33M50 18 62 33"/></g><g stroke="${b}"><path d="M0 18H100"/><path d="M50 18C40 6 29 7 31 13S43 18 50 18C57 18 67 19 69 13S60 6 50 18"/></g></svg>`;
 document.getElementById("trio").innerHTML = BAGS.map(b => `<a href="#${b.id}">${b.pick ? `<span class="pick">${b.pick}</span>` : ""}<div class="env ${b.cls}"><b class="fude">${b.word}</b>${cord(b.cord)}</div><p class="n">${b.name}</p><s>${yen(b.normal)}円</s><p class="y">${yen(b.price)}<small>円</small></p><p class="o">${yen(b.normal-b.price)}円おトク</p></a>`).join("");
-document.getElementById("bags").innerHTML = BAGS.map(b => `<div class="bag" id="${b.id}" style="--c:${b.c}"><p class="w fude">${b.want}</p><h3>${b.name}</h3><ul>${b.list.map(x=>`<li>${x}</li>`).join("")}</ul><div class="pr"><s>通常 ${yen(b.normal)}円</s><b>${yen(b.price)}<small>円</small></b><i>${yen(b.normal-b.price)}円おトク</i></div><a class="btn" href="https://lin.ee/PV8wIWF">公式LINEで申し込む</a><a class="btn f" href="${form(b)}">フォームで申し込む</a></div>`).join("");
+document.getElementById("bags").innerHTML = BAGS.map(b => `<div class="bag" id="${b.id}" style="--c:${b.c}"><p class="w fude">${b.want}</p><h3>${b.name}</h3><ul>${[...b.list, `受講日数：${b.days}（${b.daysNote}）`].map(x=>`<li>${x}</li>`).join("")}</ul><div class="pr"><s>通常 ${yen(b.normal)}円</s><b>${yen(b.price)}<small>円</small></b><i>${yen(b.normal-b.price)}円おトク</i></div><a class="btn" href="https://lin.ee/PV8wIWF">公式LINEで申し込む</a><a class="btn f" href="${form(b)}">フォームで申し込む</a></div>`).join("");
+BAGS.forEach(b => {
+  document.querySelector(`[data-d="${b.id}"]`).innerHTML = `${b.days}<br><small>${b.daysNote}</small>`;
+  document.querySelector(`[data-p="${b.id}"]`).textContent = b.price / 10000 + "万円";
+});
 const now = new Date(), start = new Date("2027-01-01T00:00:00+09:00"), end = new Date("2027-01-12T00:00:00+09:00");
 const days = Math.ceil((end - now) / 864e5) - 1;
 document.getElementById("left").innerHTML = now < start ? "1/1（金）0:00 受付開始" : now >= end ? "このキャンペーンは終了しました" : days > 0 ? `締切まで あと<em>${days}</em>日` : "本日<em>締切</em>";
