@@ -128,6 +128,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 講習日が多く、
 日程を選びやすい会場です。</td></tr>
     <tr><th>千葉</th><td>千葉市花見川区
+実地10時間を2日間で行います。
 指定日に、2名様から開講します。</td></tr>
   </tbody></table>
   <p class="chiba">千葉で日程が合わないときや、人数がそろわないときは、同じ価格のまま神奈川会場でご受講いただけます。</p>
@@ -173,11 +174,11 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 /* ===== 価格・日数・中身はここだけ直す（比較表の価格と日数にも反映される） ===== */
 const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfPs7norzw2jwUR4LFQt5k6pTtiG4if_UOLr-ZG010xMflamw/viewform";
 const BAGS = [
-  { id:"kihon", cls:"e1", c:"#c8202b", cord:["#c8202b","#c79a3a"], word:"安く", want:"安く取りたい", name:"基本福袋", normal:270000, price:209000, days:"実地2日", daysNote:"最大3日", course:"二等 初学者コース",
+  { id:"kihon", cls:"e1", c:"#c8202b", cord:["#c8202b","#c79a3a"], word:"安く", want:"安く取りたい", name:"基本福袋", normal:270000, price:209000, days:"実地2日", daysNote:"神奈川は最大3日", kanagawa:["実地2日","最大3日"], chiba:["千葉2日","実地10時間"], course:"二等 初学者コース",
     list:["学科10時間（ご自宅でeラーニング）","実地10時間","修了審査1回分"] },
-  { id:"zenbu", cls:"e2", c:"#c8202b", cord:["#ffffff","#e8c46a"], word:"全部", want:"全部取りたい", name:"全部入り福袋", pick:"イチオシ", normal:328300, price:250000, days:"実地3日", daysNote:"最大4日", course:"二等 初学者コース",
+  { id:"zenbu", cls:"e2", c:"#c8202b", cord:["#ffffff","#e8c46a"], word:"全部", want:"全部取りたい", name:"全部入り福袋", pick:"イチオシ", normal:328300, price:250000, days:"実地3日", daysNote:"神奈川は最大4日", kanagawa:["実地3日","最大4日"], chiba:["合計3日","千葉2日＋神奈川1日"], course:"二等 初学者コース",
     list:["基本福袋の内容すべて","目視外の限定変更（実地2時間）","夜間の限定変更（実地1時間）"] },
-  { id:"anshin", cls:"e3", c:"#1d3557", cord:["#ffffff","#e8c46a"], word:"安心", want:"安心して取りたい", name:"安心福袋", normal:341000, price:280000, days:"4〜5日", daysNote:"対面学科込み", course:"",
+  { id:"anshin", cls:"e3", c:"#1d3557", cord:["#ffffff","#e8c46a"], word:"安心", want:"安心して取りたい", name:"安心福袋", normal:341000, price:280000, days:"4〜5日", daysNote:"対面学科込み", kanagawa:["4〜5日","対面学科込み"], chiba:["合計4日","神奈川で学科2日＋千葉で実地2日"], course:"",
     list:["学科11時間（講師と対面で）","学科試験対策（150問の問題集つき）","実地11時間（追加練習と効果測定つき）","修了審査2回分"] },
 ];
 /* ===== 地域の出し分け：URLに ?area=chiba または ?area=kanagawa。指定なしは両方の案内 ===== */
@@ -191,6 +192,7 @@ if (area) {
   g("k").textContent = area.k; g("v").textContent = area.v; g("v").hidden = false; g("vh").innerHTML = area.vh;
   if (area.tag === "千葉") { g("vt").prepend(g("vt").rows[1]); g("diff").before(g("venue")); }
 }
+if (area) BAGS.forEach(b => [b.days, b.daysNote] = b[area.tag === "千葉" ? "chiba" : "kanagawa"]);
 const yen = n => n.toLocaleString("ja-JP");
 const form = b => FORM + "?usp=pp_url" + (b.course ? "&entry.868849853=" + encodeURIComponent(b.course) : "") + "&entry.246064633=" + encodeURIComponent(`【お年玉福袋${area ? "・" + area.tag : ""}】${b.name} ${yen(b.price)}円で申込み`);
 const cord = ([a,b]) => `<svg viewBox="0 0 100 34" fill="none" stroke-width="1.7" aria-hidden="true"><g stroke="${a}"><path d="M0 15H100M0 21H100"/><path d="M50 18C38 2 24 4 27 13S42 20 50 18C58 20 70 22 73 13S62 2 50 18"/><path d="M50 18 38 33M50 18 62 33"/></g><g stroke="${b}"><path d="M0 18H100"/><path d="M50 18C40 6 29 7 31 13S43 18 50 18C57 18 67 19 69 13S60 6 50 18"/></g></svg>`;
