@@ -102,6 +102,7 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .days small{font-size:14px;font-weight:700;color:var(--sub);white-space:nowrap}
 [data-v]{display:none}body.k [data-v=k],body.c [data-v=c]{display:block}
 body.k table[data-v=k]{display:table}
+.chiba[hidden]{display:none}
 </style>
 </head>
 <body class="k">
@@ -238,7 +239,9 @@ const BAGS = [
     list:["学科11時間（講師と対面で）","学科試験対策（150問の問題集つき）","実地11時間（追加練習と効果測定つき）","修了審査2回分","受講日数：4〜5日（対面学科込み）"] },
 ];
 const GASSHUKU = { id:"gasshuku", name:"合宿福袋", price:199000, course:"二等 初学者コース" };
-const chiba = new URLSearchParams(location.search).get("area") === "chiba";
+const CHIBA_OPEN = false; // 千葉の合宿福袋を出すときは true
+const chiba = CHIBA_OPEN && new URLSearchParams(location.search).get("area") === "chiba";
+document.querySelector(".chiba").hidden = !CHIBA_OPEN;
 document.body.className = chiba ? "c" : "k";
 const yen = n => n.toLocaleString("ja-JP");
 const form = b => FORM + "?usp=pp_url" + (b.course ? "&entry.868849853=" + encodeURIComponent(b.course) : "") + "&entry.246064633=" + encodeURIComponent(`【お年玉福袋・${chiba ? "千葉" : "神奈川"}】${b.name} ${yen(b.price)}円で申込み` + (b === GASSHUKU ? "／希望の開催日：" : ""));
