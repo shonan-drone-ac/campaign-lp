@@ -208,7 +208,7 @@ document.getElementById("bags").innerHTML = BAGS.map(b => `<div class="bag" id="
 document.querySelectorAll("[data-form]").forEach(a => a.href = form(BAGS.find(b => b.id === a.dataset.form)));
 const now = new Date(), start = new Date("2027-01-01T00:00:00+09:00"), end = new Date("2027-01-12T00:00:00+09:00");
 const days = Math.ceil((end - now) / 864e5) - 1;
-const left = now < start ? "1/1（金）0:00 受付開始" : now >= end ? "このキャンペーンは終了しました" : days > 0 ? `締切まで あと<em>${days}</em>日` : "本日<em>締切</em>";
+const left = now < start ? "ただいま先行受付中（1/11まで）" : now >= end ? "このキャンペーンは終了しました" : days > 0 ? `締切まで あと<em>${days}</em>日` : "本日<em>締切</em>";
 document.querySelectorAll(".left").forEach(e => e.innerHTML = left);
 document.addEventListener("click", e => { const a = e.target.closest("a"); if (!a || typeof gtag !== "function") return; const p = {campaign_page:"otoshidama2027"}; if (a.href.includes("lin.ee")) gtag("event","line_click",p); if (a.href.includes("docs.google.com/forms")) gtag("event","form_click",p); if (a.href.startsWith("tel:")) gtag("event","tel_click",p); });
 }
